@@ -38,6 +38,8 @@ import { MENU_ITEMS, REVIEWS } from "@/lib/constants";
 import { useToast } from "@/hooks/use-toast";
 
 // Assets
+import logoImg from "@assets/Screenshot_20260101-215805_(1)_1767320722868.jpg";
+import menuBgImg from "@assets/Screenshot_20260101-215536_(1)_1767320745802.jpg";
 import heroBg from "@assets/generated_images/gourmet_breakfast_dish_hero_image.png";
 import chefImg from "@assets/generated_images/professional_chef_portrait.png";
 import interiorImg from "@assets/generated_images/cozy_restaurant_interior.png";
@@ -201,8 +203,12 @@ export default function Home() {
       </section>
 
       {/* MENU SECTION */}
-      <section id="menu" className="py-20 md:py-32 bg-white">
-        <div className="container mx-auto px-4 md:px-6">
+      <section id="menu" className="py-20 md:py-32 relative overflow-hidden">
+        <div 
+          className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-10"
+          style={{ backgroundImage: `url(${menuBgImg})` }}
+        />
+        <div className="container relative z-10 mx-auto px-4 md:px-6">
           <div className="text-center mb-16 space-y-4">
             <h4 className="text-secondary font-bold tracking-widest uppercase text-sm">Descubre Sabores</h4>
             <h2 className="text-4xl md:text-5xl font-serif text-foreground">Nuestro Menú</h2>
@@ -326,7 +332,7 @@ export default function Home() {
       </section>
 
       {/* RESERVATION SECTION */}
-      <section id="reservations" className="py-20 relative bg-fixed bg-cover bg-center" style={{ backgroundImage: `url(${interiorImg})` }}>
+      <section id="reservations" className="py-20 relative bg-fixed bg-cover bg-center" style={{ backgroundImage: `url(${menuBgImg})` }}>
         <div className="absolute inset-0 bg-black/60" /> {/* Overlay */}
         <div className="container mx-auto px-4 md:px-6 relative z-10">
           <div className="max-w-3xl mx-auto bg-white rounded-xl shadow-2xl overflow-hidden">
