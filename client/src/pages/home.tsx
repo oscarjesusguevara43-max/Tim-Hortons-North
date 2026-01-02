@@ -41,10 +41,21 @@ import { useToast } from "@/hooks/use-toast";
 import logoImg from "@assets/Screenshot_20260101-215805_(1)_1767320722868.jpg";
 import menuBgImg from "@assets/Screenshot_20260101-215536_(1)_1767320935835.jpg";
 import chefImg from "@assets/Screenshot_20260101-222707_(1)_1767320964395.jpg";
+import exteriorImg from "@assets/Screenshot_20260101-215548_(1)_1767321192275.jpg";
+import personImg from "@assets/Screenshot_20260101-215550_(1)_1767321192443.jpg";
+import donutImg from "@assets/Screenshot_20260101-215544_(1)_1767321192477.jpg";
+import wrapImg from "@assets/Screenshot_20260101-215540_(1)_1767321192510.jpg";
+import pieImg from "@assets/Screenshot_20260101-215538_(1)_1767321192543.jpg";
+import coffeeStationImg from "@assets/Screenshot_20260101-215535_(1)_1767321192578.jpg";
+import coffeeDonutImg from "@assets/Screenshot_20260101-215536_(1)_1767321192618.jpg";
+import coldBrewImg from "@assets/Screenshot_20260101-215533_(1)_1767321192658.jpg";
+import muffinImg from "@assets/Screenshot_20260101-215532_(1)_1767321192701.jpg";
+import storefrontImg from "@assets/Screenshot_20260101-215528_(1)_1767321192744.jpg";
+import sprinklesDonutImg from "@assets/Screenshot_20260101-215530_(1)_1767321192788.jpg";
+import redCupImg from "@assets/Screenshot_20260101-215526_(1)_1767321192825.jpg";
+import appleFritterImg from "@assets/Screenshot_20260101-215524_(1)_1767321192864.jpg";
+import wrapDetailImg from "@assets/Screenshot_20260101-215447_(1)_1767321192906.jpg";
 import heroBg from "@assets/generated_images/gourmet_breakfast_dish_hero_image.png";
-import interiorImg from "@assets/generated_images/cozy_restaurant_interior.png";
-import coffeeImg from "@assets/generated_images/artisan_coffee_and_donut.png";
-import sandwichImg from "@assets/generated_images/gourmet_sandwich_close_up.png";
 
 const reservationSchema = z.object({
   date: z.date({ required_error: "La fecha es requerida" }),
@@ -157,10 +168,10 @@ export default function Home() {
               </h2>
               <div className="w-20 h-1 bg-primary" />
               <p className="text-muted-foreground text-lg leading-relaxed">
-                Fundado con la pasión de traer sabores cálidos a las tierras del norte, Tim Hortons Pond Inlet es más que un restaurante; es un punto de encuentro. Aquí, la cocina tradicional se encuentra con ingredientes locales frescos para crear una experiencia única.
+                Nacido del deseo de llevar sabores cálidos a las tierras del norte, Tim Hortons Pond Inlet no es solo un restaurante: es el corazón de la comunidad. En este rincón ártico, la cocina tradicional se fusiona con ingredientes locales frescos para ofrecer una experiencia auténtica y reconfortante.
               </p>
               <p className="text-muted-foreground text-lg leading-relaxed">
-                Creemos en la comida que reconforta el alma. Desde nuestro café recién tostado hasta nuestros platos signature, cada detalle está cuidado para ofrecerte calidez en cada bocado.
+                Creemos en el poder de la comida que abraza el alma. Desde nuestro café recién tostado hasta nuestros platos emblemáticos, cada detalle ha sido cuidadosamente pensado para brindarte calidez en cada bocado, como un refugio en medio del hielo.
               </p>
 
               <div className="grid grid-cols-3 gap-8 pt-8 border-t border-border">
@@ -239,24 +250,37 @@ export default function Home() {
             {Object.entries(MENU_ITEMS).map(([category, items]) => (
               <TabsContent key={category} value={category} className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
-                  {items.map((item, index) => (
-                    <div key={index} className="group cursor-default">
-                      <div className="flex justify-between items-baseline mb-2 border-b border-dashed border-border pb-2 group-hover:border-primary/30 transition-colors">
-                        <h3 className="text-xl font-serif font-bold text-foreground group-hover:text-primary transition-colors">
-                          {item.name}
-                        </h3>
-                        <span className="text-lg font-bold text-secondary">{item.price}</span>
+                  {items.map((item, index) => {
+                    // Map category to images for display
+                    let itemImg = donutImg;
+                    if (category === "Platos Fuertes") itemImg = wrapImg;
+                    if (category === "Postres") itemImg = pieImg;
+                    if (category === "Bebidas") itemImg = redCupImg;
+
+                    return (
+                      <div key={index} className="group cursor-default flex gap-4">
+                        <div className="w-20 h-20 flex-shrink-0 rounded-lg overflow-hidden border border-border">
+                          <img src={itemImg} alt={item.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                        </div>
+                        <div className="flex-1">
+                          <div className="flex justify-between items-baseline mb-1 border-b border-dashed border-border pb-1 group-hover:border-primary/30 transition-colors">
+                            <h3 className="text-lg font-serif font-bold text-foreground group-hover:text-primary transition-colors">
+                              {item.name}
+                            </h3>
+                            <span className="text-md font-bold text-secondary">{item.price}</span>
+                          </div>
+                          <p className="text-muted-foreground text-xs italic mb-1 line-clamp-2">{item.description}</p>
+                          <div className="flex gap-2">
+                            {item.tags.map((tag) => (
+                              <span key={tag} className="text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-muted text-muted-foreground">
+                                {tag}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
                       </div>
-                      <p className="text-muted-foreground text-sm italic mb-2">{item.description}</p>
-                      <div className="flex gap-2">
-                        {item.tags.map((tag) => (
-                          <span key={tag} className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-muted text-muted-foreground">
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </TabsContent>
             ))}
@@ -283,56 +307,56 @@ export default function Home() {
             <Dialog>
               <DialogTrigger asChild>
                 <div className="group relative overflow-hidden rounded-xl cursor-pointer md:col-span-2 row-span-2 h-full">
-                  <img src={interiorImg} alt="Restaurant Interior" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                  <img src={exteriorImg} alt="Restaurant Exterior" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
                   <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                     <Maximize2 className="text-white w-10 h-10" />
                   </div>
                 </div>
               </DialogTrigger>
               <DialogContent className="max-w-4xl p-0 overflow-hidden bg-transparent border-none shadow-none">
-                 <img src={interiorImg} alt="Restaurant Interior" className="w-full h-auto rounded-lg" />
+                 <img src={exteriorImg} alt="Restaurant Exterior" className="w-full h-auto rounded-lg" />
               </DialogContent>
             </Dialog>
 
             <Dialog>
               <DialogTrigger asChild>
                 <div className="group relative overflow-hidden rounded-xl cursor-pointer h-full">
-                  <img src={coffeeImg} alt="Coffee" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                  <img src={donutImg} alt="Donut" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
                   <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                     <Maximize2 className="text-white w-10 h-10" />
                   </div>
                 </div>
               </DialogTrigger>
                <DialogContent className="max-w-4xl p-0 overflow-hidden bg-transparent border-none shadow-none">
-                 <img src={coffeeImg} alt="Coffee" className="w-full h-auto rounded-lg" />
+                 <img src={donutImg} alt="Donut" className="w-full h-auto rounded-lg" />
               </DialogContent>
             </Dialog>
 
             <Dialog>
               <DialogTrigger asChild>
                 <div className="group relative overflow-hidden rounded-xl cursor-pointer h-full">
-                  <img src={sandwichImg} alt="Sandwich" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                  <img src={wrapImg} alt="Wrap" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
                   <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                     <Maximize2 className="text-white w-10 h-10" />
                   </div>
                 </div>
               </DialogTrigger>
                <DialogContent className="max-w-4xl p-0 overflow-hidden bg-transparent border-none shadow-none">
-                 <img src={sandwichImg} alt="Sandwich" className="w-full h-auto rounded-lg" />
+                 <img src={wrapImg} alt="Wrap" className="w-full h-auto rounded-lg" />
               </DialogContent>
             </Dialog>
 
              <Dialog>
               <DialogTrigger asChild>
                 <div className="group relative overflow-hidden rounded-xl cursor-pointer md:col-span-3 h-full">
-                  <img src={heroBg} alt="Hero Food" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                  <img src={pieImg} alt="Pie" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
                   <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                     <Maximize2 className="text-white w-10 h-10" />
                   </div>
                 </div>
               </DialogTrigger>
                <DialogContent className="max-w-4xl p-0 overflow-hidden bg-transparent border-none shadow-none">
-                 <img src={heroBg} alt="Hero Food" className="w-full h-auto rounded-lg" />
+                 <img src={pieImg} alt="Pie" className="w-full h-auto rounded-lg" />
               </DialogContent>
             </Dialog>
           </div>
@@ -564,7 +588,6 @@ export default function Home() {
              style={{ border: 0 }} 
              allowFullScreen 
              loading="lazy"
-             className="grayscale"
            ></iframe>
         </div>
         <div className="w-full md:w-1/2 bg-foreground text-white p-10 md:p-20 flex flex-col justify-center">
