@@ -56,7 +56,7 @@ import sprinklesDonutImg from "@assets/Screenshot_20260101-215530_(1)_1767321192
 import redCupImg from "@assets/Screenshot_20260101-215526_(1)_1767321192825.jpg";
 import appleFritterImg from "@assets/Screenshot_20260101-215524_(1)_1767321192864.jpg";
 import wrapDetailImg from "@assets/Screenshot_20260101-215447_(1)_1767321192906.jpg";
-import heroBg from "@assets/generated_images/gourmet_breakfast_dish_hero_image.png";
+import heroBg from "@assets/Screenshot_20260101-215536_(1)_1767322025834.jpg";
 
 const reservationSchema = z.object({
   date: z.date({ required_error: "La fecha es requerida" }),
