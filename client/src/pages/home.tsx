@@ -39,7 +39,7 @@ import { useToast } from "@/hooks/use-toast";
 
 // Assets
 import logoImg from "@assets/Screenshot_20260101-215805_(1)_1767320722868.jpg";
-import menuBgImg from "@assets/Screenshot_20260101-215536_(1)_1767320935835.jpg";
+import menuBgImg from "@assets/Screenshot_20260101-215536_(1)_1767321725050.jpg";
 import chefImg from "@assets/Screenshot_20260101-222707_(1)_1767320964395.jpg";
 import exteriorImg from "@assets/Screenshot_20260101-215548_(1)_1767321192275.jpg";
 import personImg from "@assets/Screenshot_20260101-215550_(1)_1767321192443.jpg";
@@ -119,23 +119,25 @@ export default function Home() {
                 className="relative overflow-hidden bg-primary hover:bg-primary/90 text-white rounded-full px-8 py-6 text-lg group"
                 onClick={() => document.getElementById('reservations')?.scrollIntoView({ behavior: 'smooth' })}
               >
-                <div 
-                  className="absolute inset-0 z-0 bg-cover bg-center opacity-40 group-hover:scale-110 transition-transform duration-300"
-                  style={{ backgroundImage: `url(${menuBgImg})` }}
+                <img 
+                  src={menuBgImg}
+                  alt=""
+                  className="absolute inset-0 z-0 w-full h-full object-cover opacity-50 group-hover:scale-110 transition-transform duration-300"
                 />
-                <span className="relative z-10">Reserva tu mesa</span>
+                <span className="relative z-10 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] font-bold">Reserva tu mesa</span>
               </Button>
               <Button 
                 size="lg" 
                 variant="outline"
-                className="relative overflow-hidden bg-secondary/10 hover:bg-secondary hover:text-white text-secondary border-secondary rounded-full px-8 py-6 text-lg backdrop-blur-sm group"
+                className="relative overflow-hidden bg-secondary/20 hover:bg-secondary hover:text-white text-white border-secondary rounded-full px-8 py-6 text-lg backdrop-blur-md group"
                 onClick={() => document.getElementById('menu')?.scrollIntoView({ behavior: 'smooth' })}
               >
-                <div 
-                  className="absolute inset-0 z-0 bg-cover bg-center opacity-40 group-hover:scale-110 transition-transform duration-300"
-                  style={{ backgroundImage: `url(${menuBgImg})` }}
+                <img 
+                  src={menuBgImg}
+                  alt=""
+                  className="absolute inset-0 z-0 w-full h-full object-cover opacity-50 group-hover:scale-110 transition-transform duration-300"
                 />
-                <span className="relative z-10">Ver menú</span>
+                <span className="relative z-10 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] font-bold">Ver menú</span>
               </Button>
             </div>
           </motion.div>
