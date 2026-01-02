@@ -40,6 +40,7 @@ import { useToast } from "@/hooks/use-toast";
 // Assets
 import logoImg from "@assets/Screenshot_20260101-215805_(1)_1767320722868.jpg";
 import menuBgImg from "@assets/Screenshot_20260101-215536_(1)_1767321725050.jpg";
+import heroTextBg from "@assets/Screenshot_20260101-215532_(1)_1767321838524.jpg";
 import chefImg from "@assets/Screenshot_20260101-222707_(1)_1767320964395.jpg";
 import exteriorImg from "@assets/Screenshot_20260101-215548_(1)_1767321192275.jpg";
 import personImg from "@assets/Screenshot_20260101-215550_(1)_1767321192443.jpg";
@@ -106,13 +107,28 @@ export default function Home() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
+            className="relative inline-block py-12 px-8 md:px-16"
           >
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif font-bold mb-6 leading-tight">
-              Tu pausa perfecta <br /> comienza aquí
-            </h1>
-            <p className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto mb-10 font-light">
-              Explora nuestro menú, reserva tu mesa y disfruta el sabor de lo auténtico en el corazón del norte.
-            </p>
+            {/* Background for the text content */}
+            <div 
+              className="absolute inset-0 z-0 rounded-3xl overflow-hidden opacity-30 blur-[2px]"
+              style={{ 
+                backgroundImage: `url(${heroTextBg})`,
+                backgroundSize: 'cover',
+                backgroundPosition: 'center'
+              }}
+            >
+              <div className="absolute inset-0 bg-black/40" />
+            </div>
+
+            <div className="relative z-10">
+              <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif font-bold mb-6 leading-tight drop-shadow-lg">
+                Tu pausa perfecta <br /> comienza aquí
+              </h1>
+              <p className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto mb-10 font-light drop-shadow-md">
+                Explora nuestro menú, reserva tu mesa y disfruta el sabor de lo auténtico en el corazón del norte.
+              </p>
+            </div>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button 
                 size="lg" 
