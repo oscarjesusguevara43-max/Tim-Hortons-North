@@ -95,11 +95,13 @@ export default function Home() {
 
       {/* HERO SECTION */}
       <section id="hero" className="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
-        <div 
-          className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: `url(${heroBg})` }}
-        >
-          <div className="absolute inset-0 bg-black/40" /> {/* Overlay */}
+        <div className="absolute inset-0 z-0">
+          <img 
+            src={heroBg} 
+            alt="Hero Background" 
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-black/50" /> {/* Overlay */}
         </div>
 
         <div className="container relative z-10 px-4 md:px-6 text-center text-white">
@@ -110,22 +112,20 @@ export default function Home() {
             className="relative inline-block py-12 px-8 md:px-16"
           >
             {/* Background for the text content */}
-            <div 
-              className="absolute inset-0 z-0 rounded-3xl overflow-hidden opacity-30 blur-[2px]"
-              style={{ 
-                backgroundImage: `url(${heroTextBg})`,
-                backgroundSize: 'cover',
-                backgroundPosition: 'center'
-              }}
-            >
+            <div className="absolute inset-0 z-0 rounded-3xl overflow-hidden opacity-40">
+              <img 
+                src={heroTextBg} 
+                alt="" 
+                className="w-full h-full object-cover blur-[2px]"
+              />
               <div className="absolute inset-0 bg-black/40" />
             </div>
 
             <div className="relative z-10">
-              <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif font-bold mb-6 leading-tight drop-shadow-lg">
+              <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif font-bold mb-6 leading-tight drop-shadow-2xl">
                 Tu pausa perfecta <br /> comienza aquí
               </h1>
-              <p className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto mb-10 font-light drop-shadow-md">
+              <p className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto mb-10 font-light drop-shadow-xl">
                 Explora nuestro menú, reserva tu mesa y disfruta el sabor de lo auténtico en el corazón del norte.
               </p>
             </div>
