@@ -39,9 +39,9 @@ import { useToast } from "@/hooks/use-toast";
 
 // Assets
 import logoImg from "@assets/Screenshot_20260101-215805_(1)_1767320722868.jpg";
-import menuBgImg from "@assets/Screenshot_20260101-215536_(1)_1767320745802.jpg";
+import menuBgImg from "@assets/Screenshot_20260101-215536_(1)_1767320935835.jpg";
+import chefImg from "@assets/Screenshot_20260101-222707_(1)_1767320964395.jpg";
 import heroBg from "@assets/generated_images/gourmet_breakfast_dish_hero_image.png";
-import chefImg from "@assets/generated_images/professional_chef_portrait.png";
 import interiorImg from "@assets/generated_images/cozy_restaurant_interior.png";
 import coffeeImg from "@assets/generated_images/artisan_coffee_and_donut.png";
 import sandwichImg from "@assets/generated_images/gourmet_sandwich_close_up.png";
@@ -105,18 +105,26 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button 
                 size="lg" 
-                className="bg-primary hover:bg-primary/90 text-white rounded-full px-8 py-6 text-lg"
+                className="relative overflow-hidden bg-primary hover:bg-primary/90 text-white rounded-full px-8 py-6 text-lg group"
                 onClick={() => document.getElementById('reservations')?.scrollIntoView({ behavior: 'smooth' })}
               >
-                Reserva tu mesa
+                <div 
+                  className="absolute inset-0 z-0 bg-cover bg-center opacity-40 group-hover:scale-110 transition-transform duration-300"
+                  style={{ backgroundImage: `url(${menuBgImg})` }}
+                />
+                <span className="relative z-10">Reserva tu mesa</span>
               </Button>
               <Button 
                 size="lg" 
                 variant="outline"
-                className="bg-secondary/10 hover:bg-secondary hover:text-white text-secondary border-secondary rounded-full px-8 py-6 text-lg backdrop-blur-sm"
+                className="relative overflow-hidden bg-secondary/10 hover:bg-secondary hover:text-white text-secondary border-secondary rounded-full px-8 py-6 text-lg backdrop-blur-sm group"
                 onClick={() => document.getElementById('menu')?.scrollIntoView({ behavior: 'smooth' })}
               >
-                Ver menú
+                <div 
+                  className="absolute inset-0 z-0 bg-cover bg-center opacity-40 group-hover:scale-110 transition-transform duration-300"
+                  style={{ backgroundImage: `url(${menuBgImg})` }}
+                />
+                <span className="relative z-10">Ver menú</span>
               </Button>
             </div>
           </motion.div>
@@ -190,7 +198,7 @@ export default function Home() {
               <div className="aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl relative z-10">
                 <img src={chefImg} alt="Chef Ejecutivo" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
                 <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-8 text-white">
-                  <h3 className="text-2xl font-serif font-bold">Chef Alexander North</h3>
+                  <h3 className="text-2xl font-serif font-bold">Chef Jackson Pérez</h3>
                   <p className="text-white/80">Chef Ejecutivo</p>
                 </div>
               </div>
