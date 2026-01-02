@@ -78,24 +78,28 @@ export const MENU_ITEMS = {
   ]
 };
 
+import avatar1 from "@assets/Screenshot_20260101-215550_(1)_1767321436553.jpg";
+import avatar2 from "@assets/Screenshot_20260101-223742_(1)_1767321538258.jpg";
+import avatar3 from "@assets/Screenshot_20260101-223801_(1)_1767321538332.jpg";
+
 export const REVIEWS = [
   {
-    name: "Sarah Thompson",
+    name: "Juan Pérez",
     rating: 5,
     text: "Una experiencia culinaria inolvidable en el corazón del norte. El ambiente es acogedor y la comida es simplemente exquisita.",
-    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+    avatar: avatar1
   },
   {
-    name: "Michael Chen",
+    name: "Elena Thompson",
     rating: 5,
     text: "El mejor lugar en Pond Inlet. El servicio es impecable y los sabores son auténticos. Recomiendo totalmente el filete.",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+    avatar: avatar2
   },
   {
-    name: "Emily Davis",
+    name: "Carlos Davis",
     rating: 4,
     text: "Un refugio cálido y elegante. Perfecto para una cena romántica o una celebración especial.",
-    avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-1.2.1&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+    avatar: avatar3
   }
 ];
 

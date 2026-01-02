@@ -582,7 +582,7 @@ export default function Home() {
         <div className="w-full md:w-1/2 h-[400px] md:h-auto relative">
           {/* Map Placeholder - using an iframe for real map or image */}
            <iframe 
-             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2179.914282362638!2d-77.9625!3d72.6994!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNzLCsDQxJzU3LjgiTiA3N8KwNTcnNDUuMCJX!5e0!3m2!1sen!2sca!4v1620000000000!5m2!1sen!2sca" 
+             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1152.0284488583626!2d-77.96280452331557!3d72.69931388147854!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4e61011500000001%3A0x9c4f1c9c4c4c4c4c!2sTim%20Hortons!5e0!3m2!1ses!2sca!4v1704231500000!5m2!1ses!2sca" 
              width="100%" 
              height="100%" 
              style={{ border: 0 }} 
